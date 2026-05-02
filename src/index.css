@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0B0F1A;
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0F1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1F2937;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4F46E5;
+  }
+}
+
+/* ─── Design tokens ─────────────────────────────────────────────── */
+:root {
+  --grad-primary: linear-gradient(90deg, #2563EB 0%, #4F46E5 50%, #7C3AED 100%);
+  --grad-accent:  linear-gradient(90deg, #3B82F6 0%, #6366F1 50%, #8B5CF6 100%);
+  --grad-135:     linear-gradient(135deg, #2563EB 0%, #4F46E5 50%, #7C3AED 100%);
+  --grad-text:    linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%);
+  --glow-mix:     0 0 24px rgba(99, 102, 241, 0.45);
+  --glow-mix-lg:  0 0 40px rgba(99, 102, 241, 0.55);
+  --bg-card:      #111827;
+  --border:       #1F2937;
+}
+
+@layer components {
+  /* ── Buttons ──────────────────────────────── */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center font-semibold text-sm text-white rounded-xl px-5 py-2.5 transition-all duration-200 select-none;
+    background: var(--grad-primary);
+    box-shadow: var(--glow-mix);
+  }
+  .btn-primary:hover {
+    background: var(--grad-accent);
+    box-shadow: var(--glow-mix-lg);
+    transform: translateY(-1px) brightness(1.08);
+  }
+  .btn-primary:active {
+    transform: translateY(0) brightness(0.97);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center font-semibold text-sm text-gray-300 rounded-xl px-5 py-2.5 transition-all duration-200 select-none;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #1F2937;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: #374151;
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  /* ── Cards ────────────────────────────────── */
+  .card {
+    @apply rounded-2xl transition-all duration-200;
+    background: #111827;
+    border: 1px solid #1F2937;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  }
+  .card:hover {
+    border-color: rgba(99,102,241,0.35);
+    box-shadow: 0 4px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(99,102,241,0.12);
+  }
+
+  .card-accent {
+    @apply rounded-2xl transition-all duration-200;
+    background: #111827;
+    border: 1px solid rgba(99,102,241,0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35), 0 0 28px rgba(99,102,241,0.12);
+  }
+
+  /* ── Inputs ───────────────────────────────── */
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 text-sm text-white outline-none transition-all duration-200 placeholder-gray-600;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #1F2937;
+  }
+  .input-field:focus {
+    border-color: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ── Gradient text ────────────────────────── */
+  .grad-text {
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Nav ──────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200;
+    border: 1px solid transparent;
+  }
+  .nav-item-active {
+    color: #fff;
+    background: rgba(99,102,241,0.12);
+    border-color: rgba(99,102,241,0.25);
+    box-shadow: inset 0 0 20px rgba(99,102,241,0.06);
+  }
+  .nav-item-inactive {
+    color: #6B7280;
+  }
+  .nav-item-inactive:hover {
+    color: #d1d5db;
+    background: rgba(255,255,255,0.04);
+    border-color: #1F2937;
+  }
+
+  /* ── Badges ───────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center text-xs px-2.5 py-1 rounded-full font-medium border;
+  }
+  .badge-building   { @apply text-sky-300   bg-sky-500/10   border-sky-500/20; }
+  .badge-outreach   { @apply text-indigo-300 bg-indigo-500/10 border-indigo-500/20; }
+  .badge-prospecting{ @apply text-amber-300  bg-amber-500/10  border-amber-500/20; }
+  .badge-sales      { @apply text-emerald-300 bg-emerald-500/10 border-emerald-500/20; }
+
+  /* ── Animations ───────────────────────────── */
+  .animate-fade-in  { animation: fadeIn  0.3s ease-out both; }
+  .animate-slide-up { animation: slideUp 0.3s ease-out both; }
+}
+
+@keyframes fadeIn  { from { opacity:0 }                              to { opacity:1 } }
+@keyframes slideUp { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:translateY(0) } }
